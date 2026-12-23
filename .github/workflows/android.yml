@@ -19,6 +19,10 @@ jobs:
           java-version: '17'
       - name: Verify Gradle wrapper
         run: echo '2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          cmdline-tools-version: '11076708'
+          log-accepted-android-sdk-licenses: false
       - name: Install build tools
         run: |
           sdkmanager 'platforms;android-35' 'build-tools;34.0.0' 'ndk;27.3.13750724'
