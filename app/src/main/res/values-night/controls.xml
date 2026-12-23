@@ -1,0 +1,6 @@
+<resources>
+    <color name="widget_card">#1C2336</color>
+    <color name="widget_title">#F0F3FF</color>
+    <color name="widget_detail">#BDCEFF</color>
+    <color name="widget_online">#BFF296</color>
+</resources>

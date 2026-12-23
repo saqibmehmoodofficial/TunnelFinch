@@ -1,0 +1,1 @@
+Import proxy URLs, export password-protected profiles and review imports before saving. New Android application ID. Existing users should export from Classic before switching.

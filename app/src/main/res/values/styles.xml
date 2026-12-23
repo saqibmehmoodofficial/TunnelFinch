@@ -1,0 +1,8 @@
+<resources>
+    <style name="TunnelFinchTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#F4F6FE</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">#294CC4</item>
+    </style>
+</resources>

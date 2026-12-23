@@ -1,0 +1,7 @@
+# Source and license inventory
+
+- TunnelFinch code and icon use GPL-3.0-only. The original MIT copyright and permission statement remain in app/src/main/assets/original-MIT.txt.
+- native/ contains source from [Hev socks5 tunnel 2.21.0](https://github.com/heiher/hev-socks5-tunnel/releases/tag/2.21.0), revision 74a76b9. The official hev-socks5-tunnel-2.21.0.tar.xz SHA-256 is c44024187f71ddcda046e719aae4176db53838601c0b76e92457046ef56c59fc. The source tree includes Hev core, Hev task system, YAML and lwIP. The distribution omits Wintun including its Windows DLLs, upstream Android examples, Docker support files, Git metadata, CI and test directories, and Apple build scripts. Source license files and notices are preserved. See native/LICENSE and the LICENSE files under native/src/core and native/third-part. The Android build uses API 28 and the shared library target.
+- Google Sans Flex is distributed under the SIL Open Font License 1.1. See [upstream](https://github.com/googlefonts/googlesans-flex) and app/src/main/assets/Google-Sans-Flex-OFL.txt.
+- AndroidX, Compose, Kotlin, coroutines and the Gradle wrapper use Apache-2.0. See app/src/main/assets/Apache-2.0.txt. Gradle wrapper 8.10.2 matches the [upstream SHA-256](https://services.gradle.org/distributions/gradle-8.10.2-wrapper.jar.sha256).
+- JUnit and Robolectric are test dependencies and are excluded from the app. Pinned dependency versions are listed in the Gradle files.

@@ -1,0 +1,9 @@
+Use a proxy you already trust with Android’s VPN service. Save multiple profiles, choose a default and route all apps or only the apps you select.
+
+• Choose DNS for each profile or follow the default.
+• Switch connections with a widget, notification or Quick Settings tile.
+• Review local connection events and live transfer rates.
+• Move profiles with password-protected backups or import proxy URLs from a text file.
+• Use Android always-on VPN and blocking controls.
+
+Requires your own proxy. HTTP and SOCKS5 do not encrypt the connection to the proxy. UDP requires a compatible SOCKS5 server. No account, ads or analytics. Optional time zone lookup uses ipapi.co through your proxy.

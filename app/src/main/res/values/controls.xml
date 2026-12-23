@@ -1,0 +1,13 @@
+<resources>
+    <string name="power_label">TunnelFinch power</string>
+    <string name="status_label">TunnelFinch status</string>
+    <string name="power_desc">Connect or disconnect with one tap.</string>
+    <string name="status_desc">See live speeds and time, open TunnelFinch or toggle the tunnel.</string>
+    <string name="power_action">Connect to TunnelFinch</string>
+    <string name="idle_title">Disconnected</string>
+    <string name="widget_brand">TunnelFinch</string>
+    <color name="widget_card">#EDF2FF</color>
+    <color name="widget_title">#172043</color>
+    <color name="widget_detail">#415688</color>
+    <color name="widget_online">#32592A</color>
+</resources>
