@@ -17,6 +17,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
       - name: Verify Gradle wrapper
         run: echo '2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
@@ -27,7 +28,25 @@ jobs:
         run: |
           sdkmanager 'platforms;android-35' 'build-tools;34.0.0' 'ndk;27.3.13750724'
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.3.13750724" >> "$GITHUB_ENV"
-      - name: Build from source and run checks
+      - name: Use Google's Maven Central mirror on shared runners
         run: |
-          bash gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease
-          bash tests/check-native.sh
+          cat > "$RUNNER_TEMP/central.gradle" <<'EOF'
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2'
+          settingsEvaluated { settings ->
+              [settings.pluginManagement.repositories,
+               settings.dependencyResolutionManagement.repositories].each { repos ->
+                  repos.withType(MavenArtifactRepository).configureEach { repo ->
+                      if (repo.url.host == 'repo.maven.apache.org') repo.url = URI.create(mirror)
+                  }
+              }
+          }
+          allprojects {
+              tasks.withType(Test).configureEach {
+                  doFirst { task -> task.systemProperty('robolectric.dependency.repo.url', mirror) }
+              }
+          }
+          EOF
+      - name: Build the app and run Android checks
+        run: bash gradlew --no-daemon -I "$RUNNER_TEMP/central.gradle" testDebugUnitTest lintRelease assembleRelease
+      - name: Test native tunnel
+        run: bash tests/check-native.sh
